@@ -38,3 +38,99 @@ cin>>a>>b;
     }
     cout<<"total iteration: "<<d<<endl;
 }
+
+
+
+
+
+
+
+
+2.regular false porsition and bisection true percentage relative error differentiation:
+
+
+
+#include<bits/stdc++.h>
+#include<cmath>
+using namespace std;
+ double a,b,c,d=0;
+double tolerance=1e-4;
+double f(double x)
+{
+  return 4*x*x+3*x-3;
+}
+double real_root(double a,double b)
+{
+    double x=(-3+sqrt(9-4*4*-3))/(2*4);
+    double y=(-3-sqrt(9-4*4*-3))/(2*4);
+    if(f(a)*f(b)<0 &&a<=x &&x<=b)return x;
+    else return y;
+}
+double regular_falsi(double a,double b)
+{
+     if(f(a)*f(b)>0)
+    {
+        cout<<"invalid error"<<endl;
+        return 0;
+    }
+    while(fabs(a-b)>tolerance)
+    {
+        c=(a*f(b)-b*f(a))/(f(b)-f(a));
+        double x=f(a);
+        double z=f(c);
+        double y=f(b);
+        if(fabs(z)<tolerance)
+        {
+            cout<<"Approximate root for regular false method: "<<c<<endl;
+           return c;
+        }
+   //cout<<"value of a: "<<a<<", "<<"value of b: "<<b<<", "<<"value of c: "<<c<<", "<<"value of f(a): "<<x<<", "<<"value of f(b): "<<y<<", "<<"value of f(c): "<<z<<endl;
+        if(x*z<0)b=c;
+        else a=c;
+
+        d++;
+    }
+   // cout<<"total iteration: "<<d<<endl;
+}
+double bisection(double a,double b)
+{
+    if(f(a)*f(b)>0)
+    {
+        cout<<"invalid interval"<<endl;
+        return 0.0;
+    }
+    while(fabs(a-b)>tolerance)
+    {c=(a+b)/2;
+double    x=f(a);
+ double   y=f(b);
+ double   z=f(c);
+    if(fabs(z)<tolerance)
+    {
+        cout<<"Approximate root for bisection method: "<<c<<endl;
+           return c;
+    }
+  //  cout<<"value of a: "<<a<<", "<<"value of b: "<<b<<", "<<"value of c: "<<c<<", "<<"value of f(a): "<<x<<", "<<"value of f(b): "<<y<<", "<<"value of f(c): "<<z<<endl;
+    if(x*z<0)
+    {
+        b=c;
+    }
+    else a=c;
+    d++;
+    }
+ //    cout<<"total iteration: "<<d<<endl;
+}
+int main()
+{
+
+cin>>a>>b;
+
+double x=regular_falsi(a,b) ;
+double y=bisection(a,b);
+double root=real_root(a,b);
+double true_percentage_relative_error_bisection=((root-y)/root)*100;
+cout<<"true_percentagerelative_error_bisection : "<<true_percentage_relative_error_bisection<<endl;
+double true_percentage_relative_error_regular_false_method=((root-x)/root)*100;
+cout<<"true_percentage_relative_error_regular_false_position_method : "<< true_percentage_relative_error_regular_false_method<<endl;
+cout<<"difference: "<<fabs(true_percentage_relative_error_bisection-true_percentage_relative_error_regular_false_method)<<endl;
+}
+
