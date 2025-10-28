@@ -1,0 +1,40 @@
+1.Regular Falsi:
+
+
+#include<bits/stdc++.h>
+#include<cmath>
+using namespace std;
+
+double f(double x)
+{
+   return log(3*x)-3;
+}
+int main()
+{
+    double a,b,c,d=0;
+    double tolerance=1e-4;
+cin>>a>>b;
+    if(f(a)*f(b)>0)
+    {
+        cout<<"invalid error"<<endl;
+        return 0;
+    }
+    while(fabs(a-b)>tolerance)
+    {
+        c=(a*f(b)-b*f(a))/(f(b)-f(a));
+        double x=f(a);
+        double z=f(c);
+        double y=f(b);
+        if(fabs(z)<tolerance)
+        {
+            cout<<"Approximate root: "<<c<<endl;
+            break;
+        }
+   cout<<"value of a: "<<a<<", "<<"value of b: "<<b<<", "<<"value of c: "<<c<<", "<<"value of f(a): "<<x<<", "<<"value of f(b): "<<y<<", "<<"value of f(c): "<<z<<endl;
+        if(x*z<0)b=c;
+        else a=c;
+
+        d++;
+    }
+    cout<<"total iteration: "<<d<<endl;
+}
