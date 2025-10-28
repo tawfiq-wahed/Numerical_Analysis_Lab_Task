@@ -1,0 +1,36 @@
+//newton raphson method: 
+
+
+
+
+#include<bits/stdc++.h>
+#include<cmath>
+using namespace std;
+ double a,b,c,d=0;
+double tolerance=1e-3;
+double f(double x)
+{
+  return x*x*x*x*x-3*x+5;
+}
+double f1(double x)
+{
+    return 5*x*x*x*x-3;
+}
+
+
+int main()
+{
+
+cin>>b;
+double x=b,x1;
+do
+{
+     x1=x-(f(x)/f1(x));
+    d++;
+    cout<<"iteration :"<<d<<",  "<< "x= :"<<x<<", "<<"x1: "<<x1<<endl;
+    if(fabs(x1-x)<tolerance)break;
+    x=x1;
+}while(1);
+cout<<"total iteration number: "<<d<<endl;
+cout<<"root found: "<<x1<<endl;
+}
